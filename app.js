@@ -20,7 +20,21 @@ const jobs=[
 'In office hours, I worked through Java bugs with students and adjusted my explanations to their experience. Grading assignments gave me another chance to offer individual feedback on how they approached a problem.'],
 [5,'SharePoint redesign','Wells Fargo / Computershare','Account Associate II Intern · Jun – Aug 2023',
 'I gathered requirements from Operations and used management feedback to reorganize the team’s SharePoint site. I presented the old and new layouts and launched the redesign for more than 100 users in ten weeks.',
-'I also cleaned more than 3,500 overdue review records in Excel. Removing duplicates, correcting inconsistencies and grouping cases made follow-up easier and prepared the records for future automation.']]
+'I also cleaned more than 3,500 overdue review records in Excel. Removing duplicates, correcting inconsistencies and grouping cases made follow-up easier and prepared the records for future automation.'],
+['readyset','ReadySet','Personal project','AI warm-up planner',
+'Five minutes before a volleyball game with heavy legs calls for a different warm-up than fifteen minutes before a steep hike. I built ReadySet to plan for both.',
+'Choose volleyball, ultimate frisbee, lacrosse or hiking, then pick 5, 10 or 15 minutes. ReadySet uses AI to turn your choices and notes about soreness or energy into a sequence of timed drills with coaching cues.',
+'<a class="action" href="https://readyset-maeda.pages.dev/" target="_blank" rel="noopener noreferrer">Try ReadySet ↗</a>']]
+
+// Keep the app’s wordmark local so the portfolio can render independently.
+const readyLogo='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 184">
+ <rect width="184" height="184" fill="#101111"/>
+ <path transform="translate(15 81) scale(.905)" fill="#c1fa51" d="M0 23 12 1h7L7 23zm11 0L23 1h7L18 23zm11 0L34 1h8L30 23z"/>
+ <text x="61" y="101" fill="#f7f8f5" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-style="italic" font-weight="850" letter-spacing="-1.5" textLength="107" lengthAdjust="spacingAndGlyphs">ReadySet</text>
+</svg>`)
+function projectImage(pic){
+ return '<img alt="" src="'+(pic==='readyset'?readyLogo:pic+'.webp')+'">'
+}
 $('portrait').onclick=()=>$('about').click()
 const modal=document.querySelector('dialog')
 function show(html){
@@ -31,13 +45,13 @@ function show(html){
 }
 function project(i){
  const [pic,title,company,role,...paragraphs]=jobs[i]
- show('<img alt="" src="'+pic+'.webp"><div class="copy"><small>'+company+'<br>'+role+'</small><h2 id="title">'+title+'</h2>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<button class="action" id="next">Next project · '+jobs[(i+1)%6][1]+'</button></div>')
- $('next').onclick=()=>project((i+1)%6)
+ show(projectImage(pic)+'<div class="copy"><small>'+company+'<br>'+role+'</small><h2 id="title">'+title+'</h2>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<button class="action" id="next">Next project · '+jobs[(i+1)%jobs.length][1]+'</button></div>')
+ $('next').onclick=()=>project((i+1)%jobs.length)
 }
 jobs.forEach(([pic,title,company],i)=>{
  let card=document.createElement('button'),row=document.createElement('button')
  card.className='card';row.className='row'
- let img='<img alt="" src="'+pic+'.webp">'
+ let img=projectImage(pic)
  card.innerHTML='<span class="print">'+img+'<span class="caption">'+title+'</span></span>'
  row.innerHTML=img+'<span>'+title+'</span><small>'+company+'</small>'
  card.onclick=row.onclick=()=>project(i)
@@ -64,8 +78,8 @@ const particleColors=["HhscdGlxdGtrKSAfGQ8JFw8IEg8JEQ4IOzk3joyaVFFVHB4fHh8cfHN0o
 // Rotate the branches around a common vertical axis. Labels stay facing the visitor.
 function treeFrame(ctx,w,h,theta,small){
  const nodes=small?
- [[-.87,.17,.31], [.8,.17,-.42],[-.94,.49,-.35],[.94,.49,.35],[-.86,.75,.37],[.83,.75,-.29]]:
- [[-.88,.49,.15],[-.48,.265,-.68],[-.35,.59,.77],[.29,.274,-.75],[.425,.59,.71],[.91,.32,-.22]]
+ [[-.87,.17,.31], [.8,.17,-.42],[-.94,.49,-.35],[.94,.49,.35],[-.86,.75,.37],[.83,.75,-.29],[0,.255,.05]]:
+ [[-.88,.49,.15],[-.48,.265,-.68],[-.35,.59,.77],[.29,.274,-.75],[.425,.59,.71],[.91,.32,-.22],[.86,.71,-.08]]
  const c=Math.cos(theta),s=Math.sin(theta),mid=w/2
  const radius=w*(small?.316:.405),unit=Math.min(w/1100,h/530)
  function project(x,y,z){
@@ -80,9 +94,9 @@ function treeFrame(ctx,w,h,theta,small){
    const ease=proximity*proximity*(3-2*proximity)
    const side=small?(i===2?-1:1):(y>.4?1:-1)
    if(!small||i===2||i===3)p.y+=(h*(.5+side*(small?.23:.287))-p.y)*ease
-   p.angle=([-10,9,-7,11,-9,7][i]+(x*c+z*s-x)*4)*Math.PI/180
+   p.angle=([-10,9,-7,11,-9,7,-4][i]+(x*c+z*s-x)*4)*Math.PI/180
    p.scale=p.zoom*(small?.95:1)
-   p.width=w*(small?.293:[.151,.149,.136,.153,.128,.147][i])
+   p.width=w*(small?(i===6?.25:.293):[.151,.149,.136,.153,.128,.147,.145][i])
    return p
  })
  ctx.clearRect(0,0,w,h)
@@ -101,7 +115,7 @@ function treeFrame(ctx,w,h,theta,small){
  }
  positions.map((p,i)=>i).sort((a,b)=>positions[a].depth-positions[b].depth).forEach(i=>{
    const [x,y,z]=nodes[i],tip=positions[i],d=tip.depth
-   const start=small?[.52,.58,.72,.76,.89,.92][i]:[.83,.68,.77,.52,.81,.735][i]
+   const start=small?[.52,.58,.72,.76,.89,.92,.55][i]:[.83,.68,.77,.52,.81,.735,.94][i]
    const branch=trunk(start),joint=project(x*.62,y+(start-y)*.49,z*.62)
    const alpha=.67+.23*d
    line(branch,project(x*.13,start-.075,z*.13),project(x*.39,joint.y/h+.046,z*.39),joint,Math.max(.94,1.55*unit),alpha)
@@ -201,16 +215,16 @@ function makeFlight(ctx,w,h,boxes,swatches){
    return out
  })
  for(let i=0;i<n;i++){
-  const j=i%6,b=boxes[j],u=rand(),v=rand(),x=(u-.5)*b.size,y=(v-.5)*b.size
+  const j=i%boxes.length,b=boxes[j],u=rand(),v=rand(),x=(u-.5)*b.size,y=(v-.5)*b.size
   const a=b.angle,px=b.x+x*Math.cos(a)-y*Math.sin(a),py=b.y+y*Math.cos(a)+x*Math.sin(a)
   const q=rand(),z=rand(),noisy=()=>rand()+rand()+rand()-1.5
   const dx=noisy(),dy=noisy(),spread=side*(.03+.15*q)
-  const reach=.13+.87*Math.sqrt(z),angle=[-1.16,-.58,-.27,.18,.75,1.15][j]
+  const reach=.13+.87*Math.sqrt(z),angle=[-1.16,-.58,-.27,.18,.75,1.15,0][j]
   const radius=Math.min(w*.48/Math.max(.01,Math.abs(Math.sin(angle))),h*.89/Math.cos(angle))*reach
   const bend=angle+.105*Math.sin(4*reach+j)+dx*.085
   grains.push({px,py,dx,dy,q,z,spread,
     fx:cx+Math.sin(bend)*radius,fy:cy-Math.cos(bend)*radius,
-    ink:tones[j][Math.floor(v*48)*48+Math.floor(u*48)],
+    ink:j===6?(Math.abs(v-.5)<.06 && Math.abs(u-.5)<.41?(u<.3?"#c1fa51":"#f7f8f5"):"#101111"):tones[j][Math.floor(v*48)*48+Math.floor(u*48)],
     size:Math.max(compact?1.34:1.05,scale*(.72+rand()*1.65))*(rand()<.018?2:1)})
  }
  return function paint(t){
