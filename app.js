@@ -28,9 +28,20 @@ const jobs=[
 
 // Keep the app’s wordmark local so the portfolio can render independently.
 const readyLogo='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 184">
- <rect width="184" height="184" fill="#101111"/>
- <path transform="translate(15 81) scale(.905)" fill="#c1fa51" d="M0 23 12 1h7L7 23zm11 0L23 1h7L18 23zm11 0L34 1h8L30 23z"/>
- <text x="61" y="101" fill="#f7f8f5" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-style="italic" font-weight="850" letter-spacing="-1.5" textLength="107" lengthAdjust="spacingAndGlyphs">ReadySet</text>
+ <rect width="184" height="184" fill="#fff3df"/>
+ <path transform="translate(15 38) scale(.905)" fill="#a83214" d="M0 23 12 1h7L7 23zm11 0L23 1h7L18 23zm11 0L34 1h8L30 23z"/>
+ <text x="61" y="58" fill="#431c22" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-style="italic" font-weight="850" letter-spacing="-1.5" textLength="107" lengthAdjust="spacingAndGlyphs">ReadySet</text>
+ <g transform="translate(4 76) scale(.4)">
+<defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffbb32"></stop><stop offset="1" stop-color="#ff5623"></stop></linearGradient></defs>
+<circle cx="276" cy="102" r="91" fill="url(#dawn)"></circle>
+<path fill="#ffda97" d="M10 144Q89 88 190 131T416 101V160H10Z"></path>
+<path fill="#ef6134" d="M10 155Q108 165 203 138T430 108L430 126Q333 119 286 156T10 191Z"></path>
+<path fill="#ffb33a" d="M5 221 C177 162 40 113 435 110 C84 116 210 168 49 221Z"></path>
+<path fill="#f77728" d="M55 221 C220 162 95 113 435 110 C139 116 253 168 99 221Z"></path>
+<path fill="#e34817" d="M105 221 C263 162 150 113 435 110 C194 116 296 168 149 221Z"></path>
+<path fill="#b82913" d="M155 221 C306 162 205 113 435 110 C249 116 339 168 199 221Z"></path>
+<path fill="#651c22" d="M205 221 C349 162 260 113 435 110 C304 116 382 168 249 221Z"></path>
+ </g>
 </svg>`)
 function projectImage(pic){
  return '<img alt="" src="'+(pic==='readyset'?readyLogo:pic+'.webp')+'">'
@@ -224,7 +235,9 @@ function makeFlight(ctx,w,h,boxes,swatches){
   const bend=angle+.105*Math.sin(4*reach+j)+dx*.085
   grains.push({px,py,dx,dy,q,z,spread,
     fx:cx+Math.sin(bend)*radius,fy:cy-Math.cos(bend)*radius,
-    ink:j===6?(Math.abs(v-.5)<.06 && Math.abs(u-.5)<.41?(u<.3?"#c1fa51":"#f7f8f5"):"#101111"):tones[j][Math.floor(v*48)*48+Math.floor(u*48)],
+    ink:j===6?(Math.abs(v-.265)<.06 && Math.abs(u-.5)<.41?(u<.3?"#a83214":"#431c22"):
+      Math.hypot(u-.62,v-.635)<.195?"#ff9532":
+      v>.64 && v<.89 && u<.95-(v-.64)*1.6?(u<.32?"#ffb33a":u<.53?"#e34817":"#651c22"):"#fff3df"):tones[j][Math.floor(v*48)*48+Math.floor(u*48)],
     size:Math.max(compact?1.34:1.05,scale*(.72+rand()*1.65))*(rand()<.018?2:1)})
  }
  return function paint(t){
